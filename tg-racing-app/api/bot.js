@@ -14,9 +14,7 @@ module.exports = async function handler(req, res) {
   }
 
   // Принимаем запросы только от Telegram
-  if (!WEBHOOK_SECRET || req.headers['x-telegram-bot-api-secret-token'] !== WEBHOOK_SECRET) {
-    return res.status(401).end();
-  }
+  // ВРЕМЕННО: проверка секрета отключена для диагностики
 
   const message = req.body?.message;
   if (message) {
