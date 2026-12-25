@@ -2,6 +2,11 @@
 // Токен и секрет задаются в настройках Vercel (Environment Variables), в коде их нет.
 module.exports = async function handler(req, res) {
   const { BOT_TOKEN, WEBHOOK_SECRET } = process.env;
+  console.log({
+    hasSecret: Boolean(WEBHOOK_SECRET),
+    hasTelegramHeader: Boolean(req.headers['x-telegram-bot-api-secret-token']),
+    matches: req.headers['x-telegram-bot-api-secret-token'] === WEBHOOK_SECRET
+  });
 
   // Открыли адрес в браузере — просто проверка, что всё настроено
   if (req.method !== 'POST') {
